@@ -18,7 +18,6 @@ const reseaux = [
   <div class="conteneur pied__grille">
     <div class="pied__identite">
       <a href="/" class="pied__logo"><Logo /><span class="visuellement-cache">Accueil</span></a>
-      <address>{r.adresse.split('\n').map((l) => <>{l}<br /></>)}</address>
       <p><Email adresse={r.email_general} /></p>
     </div>
     <nav aria-label="Le BBF">
@@ -69,7 +68,6 @@ const reseaux = [
   @media (min-width: 60rem) { .pied__grille { grid-template-columns: 1.6fr 1fr 1fr 1fr; } }
   .pied__logo { display: block; color: var(--sur-sombre); margin-bottom: var(--e-4); }
   .pied__logo :global(.logo) { width: 9.5rem; }
-  address { font-style: normal; margin-bottom: var(--e-3); line-height: 1.7; }
   .pied__titre { font-family: var(--police-ui); font-size: var(--t-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent-sombre); margin-bottom: var(--e-4); }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
   .pied__bas { border-top: 1px solid var(--encre-3); padding-block: var(--e-4); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-3); font-size: var(--t-sm); }

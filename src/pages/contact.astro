@@ -13,7 +13,7 @@ const reseaux = [
   { nom: 'YouTube', url: r.youtube },
 ].filter((x) => x.url);
 ---
-<Base titre="Contact" description="Contacter le Brass Band Fribourg : président, responsables des formations, secrétariat, adresse postale.">
+<Base titre="Contact" description="Contacter le Brass Band Fribourg : président, responsables des formations, secrétariat.">
   <BandeauPage titre="Contact" surtitre="Écrivez-nous" intro="Une question, une envie de jouer avec nous ou d'organiser une prestation ? Choisissez la bonne personne ci-dessous." />
   <section class="section">
     <div class="conteneur deux">
@@ -28,8 +28,6 @@ const reseaux = [
         ))}
       </ul>
       <aside class="infos">
-        <h2>Adresse postale</h2>
-        <address>{r.adresse.split('\n').map((l) => <>{l}<br /></>)}</address>
         <h2>Renseignements généraux</h2>
         <p><Email adresse={r.email_general} /></p>
         <h2>Réseaux sociaux</h2>
@@ -49,6 +47,5 @@ const reseaux = [
   .infos :global(a) { color: var(--accent-sombre); }
   .infos h2 { font-size: var(--t-sm); text-transform: uppercase; letter-spacing: .12em; color: #cfcfcf; margin-top: var(--e-4); }
   .infos h2:first-child { margin-top: 0; }
-  address { font-style: normal; }
   .infos ul { padding-left: 1.2em; }
 </style>

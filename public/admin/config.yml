@@ -571,7 +571,6 @@ collections:
         public_folder: ../../assets/uploads
         fields:
           - { name: nom, label: Nom de l'association, widget: string }
-          - { name: adresse, label: Adresse postale, widget: text }
           - { name: email_general, label: E-mail général, widget: string, type: email }
           - { name: facebook, label: Page Facebook, widget: string, type: url, required: false }
           - { name: instagram, label: Compte Instagram, widget: string, type: url, required: false }

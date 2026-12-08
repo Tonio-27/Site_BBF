@@ -186,7 +186,6 @@ export const schemas = {
   reglages: <I extends z.ZodType>(image: () => I) =>
     z.object({
       nom: texteRequis,
-      adresse: texteRequis,
       email_general: z.email(),
       facebook: url.optional(),
       instagram: url.optional(),

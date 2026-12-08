@@ -7,7 +7,7 @@ mise_a_jour: 2026-10-22
 
 ## Responsable du traitement
 
-Brass Band Fribourg, Case postale, 1700 Fribourg — info@brassbandfribourg.ch.
+Brass Band Fribourg — info@brassbandfribourg.ch.
 
 ## Aucun cookie, aucun traceur
 
