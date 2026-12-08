@@ -38,7 +38,7 @@ Rédacteur → /admin (Sveltia) → code par e-mail (Cloudflare Access) → Work
 - `src/lib/pupitres.ts` : liste ordonnée des pupitres (source unique).
 - `src/lib/dates.ts` : dates stockées en heure suisse murale (`2026-11-28T20:00`), interprétées en `Europe/Zurich`.
 - `src/lib/remark-safe-content.mjs` : supprime le HTML brut du Markdown, transforme un lien YouTube seul en vidéo chargée au clic (youtube-nocookie).
-- Identité visuelle : `src/styles/tokens.css` (noir, ivoire, laiton, rouge BBF) ; polices Fraunces (titres) et Inter (texte), libres (SIL OFL), servies par le site lui-même.
+- Identité visuelle : `src/styles/tokens.css` (rouge #C30730, noir, blancs et gris neutres) ; polices Urbanist (titres, proche de Gilroy) et Inter (texte, proche de Graphik), libres (SIL OFL), servies par le site lui-même.
 - `src/lib/typographie.mjs` : typographie française appliquée aux pages construites (apostrophes courbes, espaces insécables avant « : ; ! ? », guillemets).
 - `public/js/` : seul JavaScript public (≈ 5 Ko) : menu mobile, filtre agenda, visionneuse, e-mails anti-spam, vidéos.
 - `public/.htaccess` : HTTPS, en-têtes de sécurité (CSP stricte), cache, redirections 301.

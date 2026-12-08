@@ -36,7 +36,7 @@ Le cahier des charges laissait ces points ouverts ; voici le choix retenu pour l
 
 | Question ouverte | Choix provisoire |
 | --- | --- |
-| Polices Gilroy / Graphik (licence web ?) | Fraunces et Inter, libres de droits, en place ; Gilroy / Graphik remplaçables plus tard si la licence est confirmée |
+| Polices Gilroy / Graphik (licence web ?) | Urbanist (proche de Gilroy) et Inter (proche de Graphik), libres de droits, en place ; Gilroy / Graphik remplaçables si la licence est confirmée |
 | Logo SVG et codes couleurs exacts | Logo officiel en place (vectoriel) ; rouge `#C30730` et noir `#222221` relevés sur le fichier officiel |
 | `brassbandfribourg.ch` ou `www.` ? | Domaine nu `brassbandfribourg.ch`, `www` redirigé |
 | Adresses de fonction | `president@`, `ensemble-a@`, `ensemble-b@`, `secretariat@`, `caisse@`, `presse@`, `info@` |
@@ -48,7 +48,7 @@ Le cahier des charges laissait ces points ouverts ; voici le choix retenu pour l
 
 1. Créer l'organisation GitHub `brassbandfribourg` (adresse it@brassbandfribourg.ch, double authentification obligatoire) et désigner 2–3 administrateurs.
 2. Commander l'**Hébergement Web Infomaniak** (pas Starter) et créer `nouveau.brassbandfribourg.ch` pour la recette.
-3. Fournir des photos officielles (concerts, musiciens) ; confirmer la **licence web** de Gilroy / Graphik si on souhaite les utiliser à la place de Fraunces / Inter.
+3. Fournir des photos officielles (concerts, musiciens) ; confirmer la **licence web** de Gilroy / Graphik si on souhaite les utiliser à la place d’Urbanist / Inter.
 4. Obtenir l'**export de l'ancien WordPress** (ou l'accès à l'hébergement actuel).
 5. Désigner 2 éditeurs « test » pour la recette.
 

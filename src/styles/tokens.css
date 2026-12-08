@@ -1,7 +1,8 @@
 /* BBF visual identity — "concert hall at night": the official BBF colours
    only (red #C30730 and black #222221 from the logo), white and neutral greys.
    Locked in code, not editable from /admin.
-   Fonts: Fraunces (titles) and Inter (text), both SIL Open Font License,
+   Fonts: Urbanist (titles, close to the BBF's Gilroy) and Inter (text, close
+   to Graphik), both SIL Open Font License,
    self-hosted from npm (@fontsource-variable): no third-party request. */
 
 :root {
@@ -34,7 +35,7 @@
   --fond: var(--ivoire);
 
   /* Typography */
-  --police-titres: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --police-titres: 'Urbanist Variable', 'Gilroy', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
   --police-texte: 'Inter Variable', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
   --police-ui: var(--police-texte);
   --taille-base: 1.0625rem;

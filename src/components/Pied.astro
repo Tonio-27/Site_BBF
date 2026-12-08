@@ -62,8 +62,8 @@ const reseaux = [
   .pied :global(a) { color: var(--sur-sombre); text-decoration: none; }
   .pied :global(a:hover) { color: var(--accent-sombre); }
   .pied__appel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-4); padding-block: var(--e-6); border-bottom: 1px solid var(--encre-3); }
-  .pied__phrase { font-family: var(--police-titres); font-size: var(--t-2xl); line-height: 1.05; color: var(--sur-sombre); margin: 0; letter-spacing: -0.02em; }
-  .pied__phrase em { color: var(--accent-sombre); }
+  .pied__phrase { font-family: var(--police-titres); font-weight: 700; font-size: var(--t-2xl); line-height: 1.05; color: var(--sur-sombre); margin: 0; letter-spacing: -0.02em; }
+  .pied__phrase em { color: var(--accent-sombre); font-style: normal; }
   .pied .pied__appel :global(.bouton) { color: var(--encre); }
   .pied__grille { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); padding-block: var(--e-6) var(--e-5); }
   @media (min-width: 60rem) { .pied__grille { grid-template-columns: 1.6fr 1fr 1fr 1fr; } }

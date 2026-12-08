@@ -16,8 +16,8 @@ body {
 img, svg, video { max-width: 100%; height: auto; display: block; }
 h1, h2, h3, h4 {
   font-family: var(--police-titres);
-  font-weight: 420;
-  line-height: 1.08;
+  font-weight: 700;
+  line-height: 1.05;
   letter-spacing: -0.015em;
   margin: 0 0 var(--e-3);
   text-wrap: balance;
@@ -107,7 +107,7 @@ a:hover { color: var(--rouge-fonce); text-decoration-color: currentColor; }
 .prose li::marker { color: var(--accent); }
 .prose blockquote {
   margin: var(--e-5) 0; padding: 0 0 0 var(--e-4); border-left: 1px solid var(--accent-sombre);
-  font-family: var(--police-titres); font-size: 1.5rem; line-height: 1.35; font-style: italic;
+  font-family: var(--police-titres); font-size: 1.5rem; line-height: 1.35; font-weight: 600;
 }
 
 /* Cards & grids */
@@ -143,7 +143,7 @@ a:hover { color: var(--rouge-fonce); text-decoration-color: currentColor; }
 }
 .section--noir .evt { border-color: var(--ligne-sombre); }
 .evt__date { font-family: var(--police-titres); line-height: 1; text-align: left; }
-.evt__jour { display: block; font-size: 2.75rem; font-weight: 380; letter-spacing: -0.03em; }
+.evt__jour { display: block; font-size: 2.75rem; font-weight: 700; letter-spacing: -0.03em; }
 .evt__mois { display: block; font-family: var(--police-ui); text-transform: uppercase; font-size: var(--t-xs); letter-spacing: 0.16em; margin-top: 0.45rem; color: var(--texte-doux); }
 .section--noir .evt__mois { color: var(--sur-sombre-doux); }
 .evt__titre { margin: 0.35rem 0 0.35rem; font-size: 1.5rem; line-height: 1.15; }

@@ -111,9 +111,9 @@ const p = pastille(d.date_debut);
     color: var(--sur-sombre); border: 1px solid var(--encre-3); outline: 1px solid rgb(195 7 48 / 0.4); outline-offset: -0.75rem;
   }
   .affiche__type { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-sombre); margin-bottom: var(--e-4); }
-  .affiche__jour { font-family: var(--police-titres); font-size: clamp(5rem, 3rem + 8vw, 9rem); font-weight: 300; line-height: 0.85; letter-spacing: -0.04em; }
+  .affiche__jour { font-family: var(--police-titres); font-size: clamp(5rem, 3rem + 8vw, 9rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.04em; }
   .affiche__mois { font-size: var(--t-sm); text-transform: uppercase; letter-spacing: 0.2em; color: var(--sur-sombre-doux); margin-bottom: var(--e-5); }
-  .affiche__titre { font-family: var(--police-titres); font-style: italic; font-size: var(--t-xl); line-height: 1.1; }
+  .affiche__titre { font-family: var(--police-titres); font-weight: 700; font-size: var(--t-xl); line-height: 1.1; }
   .affiche__lieu { color: var(--sur-sombre-doux); font-size: var(--t-sm); }
   .detail { display: grid; gap: var(--e-6); grid-template-columns: 1fr; }
   @media (min-width: 64rem) { .detail { grid-template-columns: 1fr 22rem; } }
@@ -122,7 +122,7 @@ const p = pastille(d.date_debut);
   @media (min-width: 64rem) { .infos { position: sticky; top: 7rem; } }
   dl { margin: 0 0 var(--e-4); display: grid; gap: var(--e-4); }
   dt { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.16em; color: var(--accent); font-weight: 600; margin-bottom: 0.3rem; }
-  dd { margin: 0; font-family: var(--police-titres); font-size: 1.2rem; line-height: 1.35; }
+  dd { margin: 0; font-family: var(--police-titres); font-weight: 600; font-size: 1.2rem; line-height: 1.35; }
   dd time::first-letter { text-transform: uppercase; }
   .infos__lien { font-family: var(--police-ui); font-size: var(--t-sm); display: inline-flex; gap: 0.3rem; margin-top: 0.4rem; }
   .infos__actions { display: grid; gap: var(--e-2); padding-top: var(--e-4); border-top: 1px solid var(--ligne); }

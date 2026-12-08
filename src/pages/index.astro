@@ -154,7 +154,7 @@ const [une, ...autres] = articles;
   }
   .hero__grille { position: relative; display: grid; gap: var(--e-5); align-items: end; padding-block: var(--e-7) var(--e-6); }
   @media (min-width: 64rem) { .hero__grille { grid-template-columns: 1fr 24rem; } }
-  .hero h1 { font-size: var(--t-4xl); max-width: 13ch; line-height: 0.98; letter-spacing: -0.03em; font-weight: 380; margin-bottom: var(--e-4); }
+  .hero h1 { font-size: var(--t-4xl); max-width: 13ch; line-height: 1; letter-spacing: -0.025em; font-weight: 700; margin-bottom: var(--e-4); }
   .hero__intro { font-size: 1.25rem; line-height: 1.55; max-width: 34rem; color: var(--sur-sombre); }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-top: var(--e-5); }
   .vedette {
@@ -167,9 +167,9 @@ const [une, ...autres] = articles;
   .vedette__label { display: block; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent-sombre); margin-bottom: var(--e-3); font-weight: 600; }
   .vedette__ligne { display: grid; grid-template-columns: auto 1fr; gap: var(--e-4); align-items: center; }
   .vedette__date { font-family: var(--police-titres); line-height: 1; padding-right: var(--e-4); border-right: 1px solid rgb(195 7 48 / 0.45); }
-  .vedette__jour { display: block; font-size: 3.2rem; font-weight: 360; letter-spacing: -0.03em; }
+  .vedette__jour { display: block; font-size: 3.2rem; font-weight: 700; letter-spacing: -0.03em; }
   .vedette__mois { display: block; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.16em; margin-top: 0.4rem; font-family: var(--police-ui); }
-  .vedette__titre { display: block; font-family: var(--police-titres); font-size: 1.45rem; line-height: 1.15; margin-bottom: 0.35rem; }
+  .vedette__titre { display: block; font-family: var(--police-titres); font-weight: 700; font-size: 1.45rem; line-height: 1.15; margin-bottom: 0.35rem; }
   .vedette__infos { display: block; font-size: var(--t-sm); color: var(--sur-sombre-doux); }
   .vedette__suite { display: flex; justify-content: space-between; gap: var(--e-3); margin-top: var(--e-4); padding-top: var(--e-3); border-top: 1px solid var(--ligne-sombre); font-size: var(--t-sm); color: var(--sur-sombre-doux); }
   .vedette:hover .vedette__suite { color: var(--accent-sombre); }
@@ -182,13 +182,13 @@ const [une, ...autres] = articles;
     .chiffres__liste { grid-template-columns: repeat(3, 1fr); gap: var(--e-3); }
     .chiffres__liste li { flex-direction: column; gap: 0.35rem; }
   }
-  .chiffres__valeur { font-family: var(--police-titres); font-size: clamp(2.4rem, 1.8rem + 2vw, 3.6rem); font-weight: 340; line-height: 1; color: var(--accent-sombre); letter-spacing: -0.03em; }
+  .chiffres__valeur { font-family: var(--police-titres); font-size: clamp(2.4rem, 1.8rem + 2vw, 3.6rem); font-weight: 700; line-height: 1; color: var(--accent-sombre); letter-spacing: -0.03em; }
   .chiffres__libelle { font-size: var(--t-sm); color: var(--sur-sombre-doux); line-height: 1.3; max-width: 9rem; }
 
   /* Season */
   .saison { display: grid; gap: var(--e-5); }
   @media (min-width: 64rem) { .saison { grid-template-columns: 20rem 1fr; gap: var(--e-6); } .saison__intro { position: sticky; top: 7rem; align-self: start; } }
-  .saison h2 { font-size: var(--t-3xl); margin-bottom: var(--e-3); }
+  .saison h2 { font-size: var(--t-2xl); margin-bottom: var(--e-3); }
   .saison__texte { color: var(--sur-sombre-doux); max-width: 22rem; }
   .saison__liens { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-3); margin-top: var(--e-4); }
 
@@ -196,7 +196,7 @@ const [une, ...autres] = articles;
   .citation { background: var(--ivoire); text-align: center; }
   .citation figure { margin-inline: auto; }
   .citation blockquote { margin: 0; }
-  .citation blockquote p { font-family: var(--police-titres); font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.6rem); line-height: 1.25; font-weight: 360; letter-spacing: -0.015em; font-style: italic; margin: 0; }
+  .citation blockquote p { font-family: var(--police-titres); font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.6rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
   .citation blockquote p::before { content: '« '; color: var(--accent); }
   .citation blockquote p::after { content: ' »'; color: var(--accent); }
   .citation figcaption { margin-top: var(--e-4); font-size: var(--t-sm); letter-spacing: 0.06em; color: var(--texte-doux); }
