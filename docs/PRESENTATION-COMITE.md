@@ -37,7 +37,7 @@ Le cahier des charges laissait ces points ouverts ; voici le choix retenu pour l
 | Question ouverte | Choix provisoire |
 | --- | --- |
 | Polices Gilroy / Graphik (licence web ?) | Urbanist (proche de Gilroy) et Inter (proche de Graphik), libres de droits, en place ; Gilroy / Graphik remplaçables si la licence est confirmée |
-| Logo SVG et codes couleurs exacts | Logo officiel en place (vectoriel) ; rouge `#C30730` et noir `#222221` relevés sur le fichier officiel |
+| Logo SVG et codes couleurs exacts | Logo officiel en place (vectoriel) ; rouge `#CA0000` (celui du site actuel), monogramme « bbf » en aplat |
 | `brassbandfribourg.ch` ou `www.` ? | Domaine nu `brassbandfribourg.ch`, `www` redirigé |
 | Adresses de fonction | `president@`, `ensemble-a@`, `ensemble-b@`, `secretariat@`, `caisse@`, `presse@`, `info@` |
 | Téléphones du comité | Non affichés (case à cocher par personne dans l'admin) |

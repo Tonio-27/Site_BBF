@@ -14,7 +14,7 @@ const actif = (href: string) => chemin.startsWith(href);
 ---
 <header class="entete sur-noir" data-entete>
   <div class="conteneur entete__barre">
-    <a href="/" class="entete__logo" aria-current={chemin === '/' ? 'page' : undefined}><Logo /><span class="visuellement-cache">Brass Band Fribourg — accueil</span></a>
+    <a href="/" class="entete__logo" aria-current={chemin === '/' ? 'page' : undefined}><Logo variante="monogramme" /><span class="visuellement-cache">Brass Band Fribourg — accueil</span></a>
     <button class="entete__menu" type="button" aria-expanded="false" aria-controls="nav-principale">
       <span class="entete__burger" aria-hidden="true"></span>
       <span>Menu</span>
@@ -32,7 +32,7 @@ const actif = (href: string) => chemin.startsWith(href);
   .entete { background: var(--encre); color: var(--sur-sombre); position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--encre-3); }
   .entete__barre { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); min-height: 5.25rem; flex-wrap: wrap; }
   .entete__logo { color: var(--sur-sombre); display: block; }
-  .entete__logo :global(.logo) { height: 3.75rem; width: auto; }
+  .entete__logo :global(.logo) { height: 2.4rem; width: auto; }
   .nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
   .nav a { color: var(--sur-sombre); text-decoration: none; font-weight: 500; font-size: 0.9rem; letter-spacing: 0.02em; padding: 0.55rem 0.75rem; display: block; position: relative; }
   .nav a::after { content: ''; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.2rem; height: 1px; background: var(--accent-sombre); transform: scaleX(0); transform-origin: left; transition: transform var(--transition); }

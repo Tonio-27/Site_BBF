@@ -159,14 +159,14 @@ const [une, ...autres] = articles;
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-top: var(--e-5); }
   .vedette {
     display: block; text-decoration: none; color: var(--sur-sombre); padding: var(--e-4);
-    background: rgb(12 12 13 / 0.55); border: 1px solid rgb(195 7 48 / 0.45);
+    background: rgb(12 12 13 / 0.55); border: 1px solid rgb(202 0 0 / 0.45);
     transition: background var(--transition), border-color var(--transition);
   }
   @supports (backdrop-filter: blur(1px)) { .vedette { backdrop-filter: blur(10px); } }
   .vedette:hover { background: rgb(12 12 13 / 0.8); border-color: var(--accent-sombre); color: var(--sur-sombre); }
   .vedette__label { display: block; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent-sombre); margin-bottom: var(--e-3); font-weight: 600; }
   .vedette__ligne { display: grid; grid-template-columns: auto 1fr; gap: var(--e-4); align-items: center; }
-  .vedette__date { font-family: var(--police-titres); line-height: 1; padding-right: var(--e-4); border-right: 1px solid rgb(195 7 48 / 0.45); }
+  .vedette__date { font-family: var(--police-titres); line-height: 1; padding-right: var(--e-4); border-right: 1px solid rgb(202 0 0 / 0.45); }
   .vedette__jour { display: block; font-size: 3.2rem; font-weight: 700; letter-spacing: -0.03em; }
   .vedette__mois { display: block; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.16em; margin-top: 0.4rem; font-family: var(--police-ui); }
   .vedette__titre { display: block; font-family: var(--police-titres); font-weight: 700; font-size: 1.45rem; line-height: 1.15; margin-bottom: 0.35rem; }

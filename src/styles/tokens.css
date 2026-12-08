@@ -1,5 +1,5 @@
 /* BBF visual identity — "concert hall at night": the official BBF colours
-   only (red #C30730 and black #222221 from the logo), white and neutral greys.
+   only (red #CA0000 as on the current site, black), white and neutral greys.
    Locked in code, not editable from /admin.
    Fonts: Urbanist (titles, close to the BBF's Gilroy) and Inter (text, close
    to Graphik), both SIL Open Font License,
@@ -17,9 +17,9 @@
   --texte-doux: #5a5a58;     /* 6.3:1 on light */
   --sur-sombre: #f2f2f0;     /* text on black */
   --sur-sombre-doux: #a3a3a0;/* 7.7:1 on black */
-  --rouge: #c30730;          /* official BBF red (logo) — white text 6.3:1 */
-  --rouge-fonce: #9c0526;
-  --rouge-clair: #f0344f;    /* BBF red brightened for small text on black: 4.9:1 */
+  --rouge: #ca0000;          /* BBF red (current site and logo) — white text 6:1 */
+  --rouge-fonce: #a30000;
+  --rouge-clair: #ff2a2a;    /* BBF red brightened for small text on black: 5.2:1 */
   --accent: var(--rouge);            /* accents on light backgrounds: 5.7:1 */
   --accent-sombre: var(--rouge-clair); /* accents on black */
   --ligne: rgb(22 22 22 / 0.14);

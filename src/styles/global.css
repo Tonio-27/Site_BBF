@@ -87,7 +87,7 @@ a:hover { color: var(--rouge-fonce); text-decoration-color: currentColor; }
 
 /* Page header (inner pages) */
 .bandeau-page {
-  background: radial-gradient(ellipse 60% 90% at 85% 0%, rgb(195 7 48 / 0.16), transparent 70%), var(--encre);
+  background: radial-gradient(ellipse 60% 90% at 85% 0%, rgb(202 0 0 / 0.16), transparent 70%), var(--encre);
   color: var(--sur-sombre); padding: var(--e-7) 0 var(--e-6); border-bottom: 1px solid var(--encre-3);
 }
 .bandeau-page h1 { margin: 0; font-size: var(--t-3xl); max-width: 18ch; }
