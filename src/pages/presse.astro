@@ -33,6 +33,7 @@ const photoHd = page.photo_presse ? (await getImage({ src: page.photo_presse.src
         <ul class="kit__liste">
           {photoHd && <li><a href={photoHd} download>Photo de presse (haute définition)</a></li>}
           <li><a href="/documents/logo-bbf.svg" download>Logo du BBF (SVG)</a></li>
+          <li><a href="/documents/logo-bbf-fond-noir.svg" download>Logo du BBF pour fond noir (SVG)</a></li>
           {page.kit.map((k) => <li><a href={k.fichier} download>{k.titre}</a></li>)}
         </ul>
         <h3>Contact presse</h3>

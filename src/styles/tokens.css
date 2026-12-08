@@ -18,8 +18,8 @@
   --sur-sombre-doux: #aea596;/* 8:1 on black */
   --laiton: #c9a35b;         /* brass, on black: 8.6:1 */
   --laiton-fonce: #7f5d1d;   /* brass text on ivory: 5.4:1 */
-  --rouge: #e30613;          /* BBF red — white text 4.9:1 */
-  --rouge-fonce: #b0050f;
+  --rouge: #c30730;          /* official BBF red (logo) — white text 6.3:1 */
+  --rouge-fonce: #9c0526;
   --rouge-clair: #ff6b72;    /* red text on black: 7:1 */
   --ligne: rgb(28 25 22 / 0.14);
   --ligne-sombre: rgb(238 232 222 / 0.14);
