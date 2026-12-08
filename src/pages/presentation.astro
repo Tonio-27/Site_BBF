@@ -111,17 +111,17 @@ const comite = (await getCollection('comite')).sort((a, b) => a.data.ordre - b.d
   :global(.arrondi) { border-radius: var(--rayon-lg); }
   .palmares { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--e-3); max-width: 48rem; }
   .palmares li { display: flex; gap: var(--e-4); border-bottom: 1px solid var(--gris-fonce); padding-bottom: var(--e-3); }
-  .palmares__annee { font-family: var(--police-titres); font-weight: 360; color: var(--laiton); font-size: 1.6rem; min-width: 4.5rem; }
+  .palmares__annee { font-family: var(--police-titres); font-weight: 360; color: var(--accent-sombre); font-size: 1.6rem; min-width: 4.5rem; }
   .directeurs { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
   .directeur { display: grid; grid-template-columns: 8rem 1fr; gap: var(--e-4); align-items: start; }
   .directeur :global(.directeur__photo) { border-radius: var(--rayon-lg); aspect-ratio: 4 / 5; object-fit: cover; width: 8rem; }
   @media (max-width: 30rem) { .directeur { grid-template-columns: 1fr; } }
   .compte { font-family: var(--police-ui); font-size: var(--t-sm); font-weight: 500; color: var(--texte-doux); margin-left: var(--e-2); letter-spacing: 0.02em; }
   .pupitres { display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
-  .pupitre h3 { font-family: var(--police-ui); font-size: var(--t-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .16em; color: var(--laiton-fonce); border-bottom: 1px solid var(--ligne); padding-bottom: var(--e-2); margin-bottom: var(--e-2); }
+  .pupitre h3 { font-family: var(--police-ui); font-size: var(--t-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .16em; color: var(--accent); border-bottom: 1px solid var(--ligne); padding-bottom: var(--e-2); margin-bottom: var(--e-2); }
   .pupitre ul { list-style: none; margin: 0; padding: 0; }
   .comite { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
-  .comite li { border-left: 1px solid var(--laiton); padding-left: var(--e-3); }
+  .comite li { border-left: 1px solid var(--accent-sombre); padding-left: var(--e-3); }
   .comite p { margin: 0; }
   .comite__nom { font-weight: 700; font-size: var(--t-lg); }
 </style>

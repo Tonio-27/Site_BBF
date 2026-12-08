@@ -35,14 +35,14 @@ const actif = (href: string) => chemin.startsWith(href);
   .entete__logo :global(.logo) { height: 3.75rem; width: auto; }
   .nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
   .nav a { color: var(--sur-sombre); text-decoration: none; font-weight: 500; font-size: 0.9rem; letter-spacing: 0.02em; padding: 0.55rem 0.75rem; display: block; position: relative; }
-  .nav a::after { content: ''; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.2rem; height: 1px; background: var(--laiton); transform: scaleX(0); transform-origin: left; transition: transform var(--transition); }
+  .nav a::after { content: ''; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.2rem; height: 1px; background: var(--accent-sombre); transform: scaleX(0); transform-origin: left; transition: transform var(--transition); }
   .nav a:hover { color: var(--blanc); }
   .nav a:hover::after, .nav a[aria-current='page']::after { transform: scaleX(1); }
   .nav a[aria-current='page'] { color: var(--blanc); }
   .nav__soutenir { margin-left: var(--e-2); }
-  .nav__soutenir a { border: 1px solid var(--laiton); color: var(--laiton); padding: 0.55rem 1.1rem; }
+  .nav__soutenir a { border: 1px solid var(--rouge); background: var(--rouge); color: var(--blanc); padding: 0.55rem 1.1rem; }
   .nav__soutenir a::after { display: none; }
-  .nav__soutenir a:hover, .nav__soutenir a[aria-current='page'] { background: var(--laiton); color: var(--encre); }
+  .nav__soutenir a:hover, .nav__soutenir a[aria-current='page'] { background: var(--rouge-fonce); border-color: var(--rouge-fonce); color: var(--blanc); }
   .entete__menu { display: none; background: none; border: 1px solid var(--encre-3); color: var(--sur-sombre); font: inherit; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em; padding: 0.6rem 0.95rem; cursor: pointer; align-items: center; gap: 0.7rem; }
   .entete__burger, .entete__burger::before, .entete__burger::after { display: block; width: 1.1rem; height: 1px; background: currentColor; position: relative; content: ''; }
   .entete__burger::before { position: absolute; top: -5px; }

@@ -1,28 +1,28 @@
-/* BBF visual identity — "concert hall at night": deep black, warm ivory,
-   brass gold, and the BBF red kept as a signature (logo, key actions).
+/* BBF visual identity — "concert hall at night": the official BBF colours
+   only (red #C30730 and black #222221 from the logo), white and neutral greys.
    Locked in code, not editable from /admin.
    Fonts: Fraunces (titles) and Inter (text), both SIL Open Font License,
    self-hosted from npm (@fontsource-variable): no third-party request. */
 
 :root {
-  /* Colours */
+  /* Colours — the BBF palette only: red, black, white, neutral greys */
   --encre: #0c0c0d;          /* page black */
-  --encre-2: #151517;        /* raised surfaces on black */
-  --encre-3: #26262a;        /* rules and borders on black */
-  --ivoire: #f7f3ec;         /* light background */
-  --ivoire-2: #efe8dc;       /* alternate light background */
-  --papier: #fffdf9;         /* cards on ivory */
-  --texte: #1c1916;          /* 15:1 on ivory */
-  --texte-doux: #5c544a;     /* 6.6:1 on ivory */
-  --sur-sombre: #eee8de;     /* text on black */
-  --sur-sombre-doux: #aea596;/* 8:1 on black */
-  --laiton: #c9a35b;         /* brass, on black: 8.6:1 */
-  --laiton-fonce: #7f5d1d;   /* brass text on ivory: 5.4:1 */
+  --encre-2: #161617;        /* raised surfaces on black */
+  --encre-3: #2a2a2b;        /* rules and borders on black */
+  --ivoire: #f6f5f3;         /* light background (neutral off-white) */
+  --ivoire-2: #ecebe8;       /* alternate light background */
+  --papier: #ffffff;         /* cards */
+  --texte: #161616;          /* 17:1 on light */
+  --texte-doux: #5a5a58;     /* 6.3:1 on light */
+  --sur-sombre: #f2f2f0;     /* text on black */
+  --sur-sombre-doux: #a3a3a0;/* 7.7:1 on black */
   --rouge: #c30730;          /* official BBF red (logo) — white text 6.3:1 */
   --rouge-fonce: #9c0526;
-  --rouge-clair: #ff6b72;    /* red text on black: 7:1 */
-  --ligne: rgb(28 25 22 / 0.14);
-  --ligne-sombre: rgb(238 232 222 / 0.14);
+  --rouge-clair: #f0344f;    /* BBF red brightened for small text on black: 4.9:1 */
+  --accent: var(--rouge);            /* accents on light backgrounds: 5.7:1 */
+  --accent-sombre: var(--rouge-clair); /* accents on black */
+  --ligne: rgb(22 22 22 / 0.14);
+  --ligne-sombre: rgb(242 242 240 / 0.14);
 
   /* Former names, kept for the pages that use them */
   --noir: var(--encre);

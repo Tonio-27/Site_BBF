@@ -102,15 +102,15 @@ const p = pastille(d.date_debut);
 </Base>
 <style>
   .quand { margin-top: var(--e-4) !important; display: flex; flex-wrap: wrap; gap: 0.2rem 0; color: var(--sur-sombre) !important; font-size: 1.15rem !important; }
-  .quand > * + *::before { content: '·'; margin-inline: 0.75rem; color: var(--laiton); }
+  .quand > * + *::before { content: '·'; margin-inline: 0.75rem; color: var(--accent-sombre); }
   .quand time::first-letter { text-transform: uppercase; }
   .ou { margin-top: var(--e-2) !important; color: var(--sur-sombre-doux) !important; font-size: 1.05rem !important; }
   .affiche {
     display: grid; justify-items: start; gap: 0.2rem; margin-bottom: var(--e-5); padding: var(--e-5);
-    background: radial-gradient(ellipse 80% 70% at 85% 10%, rgb(201 163 91 / 0.22), transparent 70%), var(--encre);
-    color: var(--sur-sombre); border: 1px solid var(--encre-3); outline: 1px solid rgb(201 163 91 / 0.4); outline-offset: -0.75rem;
+    background: radial-gradient(ellipse 80% 70% at 85% 10%, rgb(195 7 48 / 0.22), transparent 70%), var(--encre);
+    color: var(--sur-sombre); border: 1px solid var(--encre-3); outline: 1px solid rgb(195 7 48 / 0.4); outline-offset: -0.75rem;
   }
-  .affiche__type { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.2em; color: var(--laiton); margin-bottom: var(--e-4); }
+  .affiche__type { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-sombre); margin-bottom: var(--e-4); }
   .affiche__jour { font-family: var(--police-titres); font-size: clamp(5rem, 3rem + 8vw, 9rem); font-weight: 300; line-height: 0.85; letter-spacing: -0.04em; }
   .affiche__mois { font-size: var(--t-sm); text-transform: uppercase; letter-spacing: 0.2em; color: var(--sur-sombre-doux); margin-bottom: var(--e-5); }
   .affiche__titre { font-family: var(--police-titres); font-style: italic; font-size: var(--t-xl); line-height: 1.1; }
@@ -118,10 +118,10 @@ const p = pastille(d.date_debut);
   .detail { display: grid; gap: var(--e-6); grid-template-columns: 1fr; }
   @media (min-width: 64rem) { .detail { grid-template-columns: 1fr 22rem; } }
   .detail :global(.detail__image) { margin-bottom: var(--e-5); width: 100%; }
-  .infos { background: var(--papier); padding: var(--e-5) var(--e-4) var(--e-4); align-self: start; border-top: 2px solid var(--laiton); box-shadow: var(--ombre); }
+  .infos { background: var(--papier); padding: var(--e-5) var(--e-4) var(--e-4); align-self: start; border-top: 2px solid var(--accent-sombre); box-shadow: var(--ombre); }
   @media (min-width: 64rem) { .infos { position: sticky; top: 7rem; } }
   dl { margin: 0 0 var(--e-4); display: grid; gap: var(--e-4); }
-  dt { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.16em; color: var(--laiton-fonce); font-weight: 600; margin-bottom: 0.3rem; }
+  dt { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.16em; color: var(--accent); font-weight: 600; margin-bottom: 0.3rem; }
   dd { margin: 0; font-family: var(--police-titres); font-size: 1.2rem; line-height: 1.35; }
   dd time::first-letter { text-transform: uppercase; }
   .infos__lien { font-family: var(--police-ui); font-size: var(--t-sm); display: inline-flex; gap: 0.3rem; margin-top: 0.4rem; }

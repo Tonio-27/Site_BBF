@@ -28,11 +28,11 @@ h3 { font-size: var(--t-lg); line-height: 1.2; }
 h4 { font-size: 1.1rem; line-height: 1.25; }
 p { margin: 0 0 var(--e-3); text-wrap: pretty; }
 em { font-style: italic; }
-a { color: var(--texte); text-decoration-color: var(--laiton); text-decoration-thickness: 1px; text-underline-offset: 0.22em; transition: color var(--transition), text-decoration-color var(--transition); }
+a { color: var(--texte); text-decoration-color: var(--accent-sombre); text-decoration-thickness: 1px; text-underline-offset: 0.22em; transition: color var(--transition), text-decoration-color var(--transition); }
 a:hover { color: var(--rouge-fonce); text-decoration-color: currentColor; }
-::selection { background: var(--laiton); color: var(--encre); }
+::selection { background: var(--rouge); color: var(--blanc); }
 :focus-visible { outline: 2px solid var(--rouge); outline-offset: 3px; }
-.sur-noir :focus-visible, .section--noir :focus-visible { outline-color: var(--laiton); }
+.sur-noir :focus-visible, .section--noir :focus-visible { outline-color: var(--accent-sombre); }
 .visuellement-cache {
   position: absolute !important; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; border: 0;
@@ -50,16 +50,16 @@ a:hover { color: var(--rouge-fonce); text-decoration-color: currentColor; }
 .section--papier { background: var(--papier); }
 .section--noir, .sur-noir { background: var(--encre); color: var(--sur-sombre); }
 .section--noir :where(a:not(.bouton)), .sur-noir :where(a:not(.bouton)) { color: var(--sur-sombre); }
-.section--noir :where(a:not(.bouton)):hover, .sur-noir :where(a:not(.bouton)):hover { color: var(--laiton); }
+.section--noir :where(a:not(.bouton)):hover, .sur-noir :where(a:not(.bouton)):hover { color: var(--accent-sombre); }
 
 /* Eyebrow label above titles */
 .surtitre {
   font-family: var(--police-ui); text-transform: uppercase; letter-spacing: 0.18em;
-  font-size: var(--t-xs); font-weight: 600; color: var(--laiton-fonce); margin-bottom: var(--e-3);
+  font-size: var(--t-xs); font-weight: 600; color: var(--accent); margin-bottom: var(--e-3);
   display: flex; align-items: center; gap: 0.75rem;
 }
 .surtitre::before { content: ''; width: 1.75rem; height: 1px; background: currentColor; }
-.section--noir .surtitre, .sur-noir .surtitre { color: var(--laiton); }
+.section--noir .surtitre, .sur-noir .surtitre { color: var(--accent-sombre); }
 .entete-section { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--e-3) var(--e-5); margin-bottom: var(--e-5); }
 .entete-section h2 { margin: 0; font-size: var(--t-2xl); }
 
@@ -76,7 +76,7 @@ a:hover { color: var(--rouge-fonce); text-decoration-color: currentColor; }
 .bouton--contour:hover { background: var(--texte); color: var(--ivoire); border-color: var(--texte); }
 .section--noir .bouton--contour:hover, .sur-noir .bouton--contour:hover { background: var(--sur-sombre); color: var(--encre); border-color: var(--sur-sombre); }
 .bouton--clair { background: var(--ivoire); border-color: var(--ivoire); color: var(--encre); }
-.bouton--clair:hover { background: var(--laiton); border-color: var(--laiton); color: var(--encre); }
+.bouton--clair:hover { background: var(--rouge); border-color: var(--rouge); color: var(--blanc); }
 .lien-fleche {
   font-family: var(--police-ui); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.04em;
   text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; color: inherit;
@@ -87,14 +87,14 @@ a:hover { color: var(--rouge-fonce); text-decoration-color: currentColor; }
 
 /* Page header (inner pages) */
 .bandeau-page {
-  background: radial-gradient(ellipse 60% 90% at 85% 0%, rgb(201 163 91 / 0.16), transparent 70%), var(--encre);
+  background: radial-gradient(ellipse 60% 90% at 85% 0%, rgb(195 7 48 / 0.16), transparent 70%), var(--encre);
   color: var(--sur-sombre); padding: var(--e-7) 0 var(--e-6); border-bottom: 1px solid var(--encre-3);
 }
 .bandeau-page h1 { margin: 0; font-size: var(--t-3xl); max-width: 18ch; }
 .bandeau-page > .conteneur > p:not(.surtitre, .fil) { color: var(--sur-sombre-doux); max-width: 40rem; margin: var(--e-4) 0 0; font-size: 1.2rem; line-height: 1.55; }
 .fil { font-size: var(--t-sm); margin-bottom: var(--e-4); letter-spacing: 0.02em; }
 .fil a { color: var(--sur-sombre-doux); text-decoration: none; }
-.fil a:hover { color: var(--laiton); }
+.fil a:hover { color: var(--accent-sombre); }
 
 /* Rich text */
 .prose { max-width: var(--largeur-texte); font-size: 1.1rem; }
@@ -104,9 +104,9 @@ a:hover { color: var(--rouge-fonce); text-decoration-color: currentColor; }
 .prose img { margin-block: var(--e-5); }
 .prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 var(--e-3); }
 .prose li + li { margin-top: var(--e-2); }
-.prose li::marker { color: var(--laiton-fonce); }
+.prose li::marker { color: var(--accent); }
 .prose blockquote {
-  margin: var(--e-5) 0; padding: 0 0 0 var(--e-4); border-left: 1px solid var(--laiton);
+  margin: var(--e-5) 0; padding: 0 0 0 var(--e-4); border-left: 1px solid var(--accent-sombre);
   font-family: var(--police-titres); font-size: 1.5rem; line-height: 1.35; font-style: italic;
 }
 
@@ -125,11 +125,11 @@ a:hover { color: var(--rouge-fonce); text-decoration-color: currentColor; }
 .carte__resume { color: var(--texte-doux); margin: 0; }
 .etiquette {
   display: inline-block; font-family: var(--police-ui); font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
-  letter-spacing: 0.14em; color: var(--laiton-fonce); padding: 0; background: none;
+  letter-spacing: 0.14em; color: var(--accent); padding: 0; background: none;
 }
 .etiquette--rouge { color: var(--blanc); background: var(--rouge); padding: 0.2rem 0.5rem; letter-spacing: 0.1em; }
 .etiquette--clair { color: var(--texte-doux); border: 1px solid var(--ligne); padding: 0.15rem 0.5rem; letter-spacing: 0.1em; }
-.section--noir .etiquette, .sur-noir .etiquette { color: var(--laiton); }
+.section--noir .etiquette, .sur-noir .etiquette { color: var(--accent-sombre); }
 .section--noir .etiquette--clair, .sur-noir .etiquette--clair { color: var(--sur-sombre-doux); border-color: var(--ligne-sombre); }
 .section--noir .etiquette--rouge, .sur-noir .etiquette--rouge { color: var(--blanc); }
 
@@ -154,7 +154,7 @@ a:hover { color: var(--rouge-fonce); text-decoration-color: currentColor; }
 .section--noir .evt__infos { color: var(--sur-sombre-doux); }
 .evt__fleche { font-size: 1.4rem; opacity: 0.35; transition: transform var(--transition), opacity var(--transition); }
 .evt:hover .evt__fleche { transform: translateX(6px); opacity: 1; color: var(--rouge); }
-.section--noir .evt:hover .evt__fleche { color: var(--laiton); }
+.section--noir .evt:hover .evt__fleche { color: var(--accent-sombre); }
 .evt:hover .evt__titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .evt--annule .evt__titre { text-decoration: line-through; opacity: 0.72; }
 .evt__badges { display: flex; gap: var(--e-2); flex-wrap: wrap; align-items: center; }
@@ -187,8 +187,8 @@ a:hover { color: var(--rouge-fonce); text-decoration-color: currentColor; }
 .video { position: relative; aspect-ratio: 16 / 9; background: var(--encre); overflow: hidden; margin-block: var(--e-5); }
 .video__lancer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--e-3); color: var(--blanc); text-decoration: none; text-align: left; padding: var(--e-4); }
 .video__lancer:hover { color: var(--blanc); }
-.video__icone { width: 4.5rem; height: 4.5rem; border-radius: 50%; border: 1px solid var(--laiton); color: var(--laiton); display: grid; place-items: center; font-size: 1.3rem; flex: none; transition: background var(--transition), color var(--transition); }
-.video__lancer:hover .video__icone { background: var(--laiton); color: var(--encre); }
+.video__icone { width: 4.5rem; height: 4.5rem; border-radius: 50%; border: 1px solid var(--accent-sombre); color: var(--accent-sombre); display: grid; place-items: center; font-size: 1.3rem; flex: none; transition: background var(--transition), color var(--transition); }
+.video__lancer:hover .video__icone { background: var(--accent-sombre); color: var(--encre); }
 .video__lancer small { color: var(--sur-sombre-doux); }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 

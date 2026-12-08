@@ -9,11 +9,12 @@ await mkdir(OUT, { recursive: true });
 // Art direction: a concert hall at night — light beams, warm haze, brass
 // bokeh and the audience in silhouette. Deterministic (seeded), no text but a
 // discreet "illustration" mention, so real photos can replace them one by one.
+// BBF colours only: white stage light, BBF red, black.
 const AMBIANCES = [
-  { fond: ['#0b0a0c', '#1d140c'], lumiere: '#ffe2b0', halo: '#c9a35b' },
-  { fond: ['#0c0a0b', '#2a0b0e'], lumiere: '#ffd6c9', halo: '#e30613' },
-  { fond: ['#090b10', '#141c2a'], lumiere: '#e6eeff', halo: '#c9a35b' },
-  { fond: ['#0d0b08', '#2b1d0c'], lumiere: '#fff0cf', halo: '#d98c2b' },
+  { fond: ['#0b0b0c', '#1a1a1c'], lumiere: '#ffffff', halo: '#d8d8d6' },
+  { fond: ['#0c0a0b', '#2a070f'], lumiere: '#fff4f4', halo: '#c30730' },
+  { fond: ['#0a0a0b', '#161618'], lumiere: '#f4f6ff', halo: '#9a9a98' },
+  { fond: ['#0b0a0a', '#22080d'], lumiere: '#ffffff', halo: '#c30730' },
 ];
 
 function alea(graine) {
@@ -102,7 +103,7 @@ const partenaires = [
 for (const [i, nom] of partenaires.entries()) {
   const slug = nom.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="160" viewBox="10 50 320 100">
-<rect x="20" y="70" width="60" height="60" rx="${i % 2 ? 30 : 6}" fill="#${['e30613', '1d1d1b', '6b6b6b', 'c9a227'][i % 4]}"/>
+<rect x="20" y="70" width="60" height="60" rx="${i % 2 ? 30 : 6}" fill="#${['c30730', '222221', '6b6b69', '9a9a98'][i % 4]}"/>
 <text x="95" y="112" font-family="sans-serif" font-weight="700" font-size="${nom.length > 18 ? 18 : 22}" fill="#1d1d1b">${nom}</text></svg>`;
   await writeFile(`${OUT}/logo-${slug}.svg`, svg);
 }
