@@ -11,7 +11,7 @@ const prochains = aVenir(await evenements());
 const parAnnee = Map.groupBy(prochains, (e) => annee(e.data.date_debut));
 ---
 <Base titre="Agenda" description="Concerts, concours et prestations à venir du Brass Band Fribourg, Formations A et B.">
-  <BandeauPage titre="Agenda" surtitre="Prochains rendez-vous" intro="Concerts, concours et prestations des Formations A et B." >
+  <BandeauPage titre="La saison" surtitre="Agenda" intro="Concerts, concours et prestations des Formations A et B. Abonnez-vous au calendrier pour ne rien manquer." >
     <p class="abonnement"><a class="bouton bouton--contour" href="/agenda.ics">S’abonner au calendrier</a></p>
   </BandeauPage>
   <section class="section">
@@ -35,10 +35,10 @@ const parAnnee = Map.groupBy(prochains, (e) => annee(e.data.date_debut));
   </section>
 </Base>
 <style>
-  .conteneur-agenda { max-width: 52rem; }
-  .annee + .annee { margin-top: var(--e-5); }
-  .annee h2 { color: var(--gris); font-size: var(--t-lg); }
-  .archives { margin-top: var(--e-5); }
-  .abonnement { margin-top: var(--e-4) !important; }
-  .abonnement .bouton { color: var(--blanc); }
+  .conteneur-agenda { max-width: 60rem; }
+  .annee + .annee { margin-top: var(--e-6); }
+  .annee h2 { font-size: var(--t-2xl); color: var(--laiton-fonce); font-weight: 340; margin-bottom: var(--e-4); }
+  .archives { margin-top: var(--e-6); }
+  .abonnement { margin-top: var(--e-5) !important; }
+  .abonnement .bouton { color: var(--sur-sombre); }
 </style>

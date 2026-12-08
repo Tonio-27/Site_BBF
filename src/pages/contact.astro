@@ -42,11 +42,11 @@ const reseaux = [
   .deux { display: grid; gap: var(--e-5); }
   @media (min-width: 60rem) { .deux { grid-template-columns: 1fr 20rem; } }
   .contacts { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
-  .contacts li { background: var(--blanc); box-shadow: var(--ombre); border-radius: var(--rayon-lg); padding: var(--e-4); border-top: 4px solid var(--rouge); }
+  .contacts li { background: var(--papier); box-shadow: var(--ombre); padding: var(--e-4); border-top: 2px solid var(--laiton); overflow-wrap: anywhere; }
   .contacts h2 { font-size: var(--t-lg); margin-bottom: var(--e-2); }
   .contacts p { margin: 0 0 var(--e-1); }
   .infos { background: var(--noir); color: var(--blanc); border-radius: var(--rayon-lg); padding: var(--e-4); align-self: start; }
-  .infos :global(a) { color: var(--rouge-clair); }
+  .infos :global(a) { color: var(--laiton); }
   .infos h2 { font-size: var(--t-sm); text-transform: uppercase; letter-spacing: .12em; color: #cfcfcf; margin-top: var(--e-4); }
   .infos h2:first-child { margin-top: 0; }
   address { font-style: normal; }

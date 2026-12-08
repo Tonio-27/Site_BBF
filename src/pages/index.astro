@@ -7,69 +7,110 @@ import LogoPartenaire from '../components/LogoPartenaire.astro';
 import CarteArticle from '../components/CarteArticle.astro';
 import BlocsAppel from '../components/BlocsAppel.astro';
 import { articlesPublies, evenements, partenairesActifs, reglages } from '../lib/contenu.ts';
-import { aVenir, pourEnsemble } from '../lib/evenements.ts';
+import { aVenir, libelleEnsembles } from '../lib/evenements.ts';
+import { pastille, heure, aUneHeure, iso, dateComplete } from '../lib/dates.ts';
 
 const accueil = (await getEntry('accueil', 'accueil'))!.data;
 const r = await reglages();
 const articles = (await articlesPublies()).slice(0, 3);
 const prochains = aVenir(await evenements());
-const ensembles = [
-  { cle: 'A' as const, nom: 'Formation A', evts: pourEnsemble(prochains, 'A').slice(0, 3) },
-  { cle: 'B' as const, nom: 'Formation B', evts: pourEnsemble(prochains, 'B').slice(0, 3) },
-];
+const saison = prochains.slice(0, 6);
+const vedette = prochains.find((e) => !e.data.annule);
+const v = vedette?.data;
+const pv = v ? pastille(v.date_debut) : undefined;
 const partenaires = await partenairesActifs();
+const [une, ...autres] = articles;
 ---
 <Base titre="Accueil" description={r.description_seo}>
   <section class="hero sur-noir" aria-labelledby="hero-titre">
     <Image class="hero__image" src={accueil.photo.src} alt={accueil.photo.alt} widths={[640, 1024, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="hero__voile"></div>
-    <div class="conteneur hero__contenu">
-      <p class="surtitre">Brass Band Fribourg</p>
-      <h1 id="hero-titre">{accueil.accroche}</h1>
-      <p class="hero__intro">{accueil.introduction}</p>
-      <div class="hero__actions">
-        <a class="bouton" href="/agenda/">Voir l’agenda</a>
-        <a class="bouton bouton--contour" href="/presentation/">Découvrir le BBF</a>
+    <div class="conteneur hero__grille">
+      <div class="hero__texte">
+        <p class="surtitre">Brass Band Fribourg</p>
+        <h1 id="hero-titre">{accueil.accroche}</h1>
+        <p class="hero__intro">{accueil.introduction}</p>
+        <div class="hero__actions">
+          <a class="bouton" href="/agenda/">Voir la saison</a>
+          <a class="bouton bouton--contour" href="/presentation/">Découvrir le BBF</a>
+        </div>
       </div>
+      {vedette && v && pv && (
+        <a class="vedette" href={`/agenda/${vedette.id}/`}>
+          <span class="vedette__label">Prochain rendez-vous</span>
+          <span class="vedette__ligne">
+            <time class="vedette__date" datetime={iso(v.date_debut)}>
+              <span class="vedette__jour">{pv.jour}</span>
+              <span class="vedette__mois">{pv.mois}</span>
+            </time>
+            <span>
+              <span class="vedette__titre">{v.titre}</span>
+              <span class="vedette__infos">{aUneHeure(v.date_debut) ? `${heure(v.date_debut)} · ` : ''}{v.lieu}, {v.localite}</span>
+            </span>
+          </span>
+          <span class="vedette__suite">{dateComplete(v.date_debut)} · {libelleEnsembles(v.ensembles)} <span aria-hidden="true">→</span></span>
+        </a>
+      )}
     </div>
   </section>
+
+  {accueil.chiffres.length > 0 && (
+    <section class="chiffres" aria-label="Le BBF en chiffres">
+      <ul class="conteneur chiffres__liste">
+        {accueil.chiffres.map((c) => (
+          <li class="apparait"><span class="chiffres__valeur">{c.valeur}</span> <span class="chiffres__libelle">{c.libelle}</span></li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <section class="section section--noir" aria-labelledby="titre-agenda">
-    <div class="conteneur">
-      <div class="entete-section">
-        <div>
-          <p class="surtitre">Agenda</p>
-          <h2 id="titre-agenda">Prochains événements</h2>
-        </div>
-        <a class="lien-fleche" href="/agenda/">Tout l’agenda</a>
+    <div class="conteneur saison">
+      <div class="saison__intro">
+        <p class="surtitre">Agenda</p>
+        <h2 id="titre-agenda">La saison</h2>
+        <p class="saison__texte">Concerts, concours et prestations des Formations A et B.</p>
+        <p class="saison__liens">
+          <a class="lien-fleche" href="/agenda/">Tout l’agenda</a>
+          <a class="lien-fleche" href="/agenda.ics">S’abonner au calendrier</a>
+        </p>
       </div>
-      <div class="deux-colonnes">
-        {ensembles.map((e) => (
-          <div>
-            <h3 class="colonne-titre">{e.nom}</h3>
-            {e.evts.length ? (
-              <ul class="evts">{e.evts.map((evt) => <EvtItem evt={evt} titreNiveau="h4" />)}</ul>
-            ) : (
-              <p class="vide">Aucun événement annoncé pour le moment. Revenez bientôt !</p>
-            )}
-          </div>
-        ))}
+      <div>
+        {saison.length ? (
+          <ul class="evts">{saison.map((evt) => <EvtItem evt={evt} />)}</ul>
+        ) : (
+          <p class="vide">Aucun événement annoncé pour le moment. Revenez bientôt !</p>
+        )}
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="titre-actus">
-    <div class="conteneur">
-      <div class="entete-section">
-        <div>
-          <p class="surtitre">Actualités</p>
-          <h2 id="titre-actus">Les dernières nouvelles</h2>
+  {accueil.citation && (
+    <section class="citation section" aria-label="Citation">
+      <figure class="conteneur-texte apparait">
+        <blockquote><p>{accueil.citation.texte}</p></blockquote>
+        <figcaption><strong>{accueil.citation.auteur}</strong>{accueil.citation.role && <>, {accueil.citation.role}</>}</figcaption>
+      </figure>
+    </section>
+  )}
+
+  {une && (
+    <section class="section section--papier" aria-labelledby="titre-actus">
+      <div class="conteneur">
+        <div class="entete-section">
+          <div>
+            <p class="surtitre">Actualités</p>
+            <h2 id="titre-actus">Les dernières nouvelles</h2>
+          </div>
+          <a class="lien-fleche" href="/blog/">Toutes les actualités</a>
         </div>
-        <a class="lien-fleche" href="/blog/">Toutes les actualités</a>
+        <div class="actus">
+          <CarteArticle article={une} une />
+          <div class="actus__autres">{autres.map((a) => <CarteArticle article={a} />)}</div>
+        </div>
       </div>
-      <div class="grille">{articles.map((a) => <CarteArticle article={a} />)}</div>
-    </div>
-  </section>
+    </section>
+  )}
 
   <section class="section section--noir" aria-label="Nous rejoindre, nous soutenir, nous suivre">
     <div class="conteneur">
@@ -85,7 +126,7 @@ const partenaires = await partenairesActifs();
   {partenaires.length > 0 && (
     <section class="section partenaires" aria-labelledby="titre-partenaires">
       <div class="conteneur">
-        <h2 id="titre-partenaires" class="partenaires__titre">Merci à nos partenaires</h2>
+        <h2 id="titre-partenaires" class="partenaires__titre">Ils nous font confiance</h2>
         <ul class="partenaires__liste">
           {partenaires.map((p) => (
             <li>
@@ -102,19 +143,82 @@ const partenaires = await partenairesActifs();
 </Base>
 
 <style>
-  .hero { position: relative; min-height: min(88vh, 46rem); display: flex; align-items: flex-end; background: var(--noir); color: var(--blanc); overflow: hidden; }
+  /* Hero */
+  .hero { position: relative; min-height: min(94vh, 60rem); display: flex; align-items: flex-end; overflow: hidden; }
   .hero :global(.hero__image) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero__voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0.15) 0%, rgb(0 0 0 / 0.55) 45%, rgb(0 0 0 / 0.92) 100%); }
-  .hero__contenu { position: relative; padding-block: var(--e-7) var(--e-6); }
-  .hero h1 { font-size: var(--t-3xl); max-width: 16ch; }
-  .hero__intro { font-size: var(--t-lg); max-width: 38rem; color: #e6e6e6; }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-top: var(--e-4); }
-  .deux-colonnes { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
-  .colonne-titre { font-size: var(--t-lg); border-bottom: 1px solid var(--gris-fonce); padding-bottom: var(--e-2); }
-  .partenaires { padding-bottom: 0; }
-  .partenaires__titre { text-align: center; font-size: var(--t-lg); color: var(--gris); text-transform: uppercase; letter-spacing: .12em; }
-  .partenaires__liste { list-style: none; padding: 0; margin: var(--e-4) 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--e-4); align-items: center; }
-  .partenaires__liste a { display: block; filter: grayscale(1); opacity: .8; transition: filter .15s, opacity .15s; }
+  .hero__voile {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgb(12 12 13 / 0.85) 0%, rgb(12 12 13 / 0.35) 55%, rgb(12 12 13 / 0) 100%),
+      linear-gradient(0deg, rgb(12 12 13 / 1) 0%, rgb(12 12 13 / 0) 45%);
+  }
+  .hero__grille { position: relative; display: grid; gap: var(--e-5); align-items: end; padding-block: var(--e-7) var(--e-6); }
+  @media (min-width: 64rem) { .hero__grille { grid-template-columns: 1fr 24rem; } }
+  .hero h1 { font-size: var(--t-4xl); max-width: 13ch; line-height: 0.98; letter-spacing: -0.03em; font-weight: 380; margin-bottom: var(--e-4); }
+  .hero__intro { font-size: 1.25rem; line-height: 1.55; max-width: 34rem; color: var(--sur-sombre); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--e-3); margin-top: var(--e-5); }
+  .vedette {
+    display: block; text-decoration: none; color: var(--sur-sombre); padding: var(--e-4);
+    background: rgb(12 12 13 / 0.55); border: 1px solid rgb(201 163 91 / 0.45);
+    transition: background var(--transition), border-color var(--transition);
+  }
+  @supports (backdrop-filter: blur(1px)) { .vedette { backdrop-filter: blur(10px); } }
+  .vedette:hover { background: rgb(12 12 13 / 0.8); border-color: var(--laiton); color: var(--sur-sombre); }
+  .vedette__label { display: block; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.18em; color: var(--laiton); margin-bottom: var(--e-3); font-weight: 600; }
+  .vedette__ligne { display: grid; grid-template-columns: auto 1fr; gap: var(--e-4); align-items: center; }
+  .vedette__date { font-family: var(--police-titres); line-height: 1; padding-right: var(--e-4); border-right: 1px solid rgb(201 163 91 / 0.45); }
+  .vedette__jour { display: block; font-size: 3.2rem; font-weight: 360; letter-spacing: -0.03em; }
+  .vedette__mois { display: block; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.16em; margin-top: 0.4rem; font-family: var(--police-ui); }
+  .vedette__titre { display: block; font-family: var(--police-titres); font-size: 1.45rem; line-height: 1.15; margin-bottom: 0.35rem; }
+  .vedette__infos { display: block; font-size: var(--t-sm); color: var(--sur-sombre-doux); }
+  .vedette__suite { display: flex; justify-content: space-between; gap: var(--e-3); margin-top: var(--e-4); padding-top: var(--e-3); border-top: 1px solid var(--ligne-sombre); font-size: var(--t-sm); color: var(--sur-sombre-doux); }
+  .vedette:hover .vedette__suite { color: var(--laiton); }
+
+  /* Key figures */
+  .chiffres { background: var(--encre); color: var(--sur-sombre); border-top: 1px solid var(--encre-3); border-bottom: 1px solid var(--encre-3); }
+  .chiffres__liste { list-style: none; margin-block: 0; padding: var(--e-5) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--e-4); }
+  .chiffres__liste li { display: flex; align-items: baseline; gap: 0.75rem; }
+  @media (max-width: 36rem) {
+    .chiffres__liste { grid-template-columns: repeat(3, 1fr); gap: var(--e-3); }
+    .chiffres__liste li { flex-direction: column; gap: 0.35rem; }
+  }
+  .chiffres__valeur { font-family: var(--police-titres); font-size: clamp(2.4rem, 1.8rem + 2vw, 3.6rem); font-weight: 340; line-height: 1; color: var(--laiton); letter-spacing: -0.03em; }
+  .chiffres__libelle { font-size: var(--t-sm); color: var(--sur-sombre-doux); line-height: 1.3; max-width: 9rem; }
+
+  /* Season */
+  .saison { display: grid; gap: var(--e-5); }
+  @media (min-width: 64rem) { .saison { grid-template-columns: 20rem 1fr; gap: var(--e-6); } .saison__intro { position: sticky; top: 7rem; align-self: start; } }
+  .saison h2 { font-size: var(--t-3xl); margin-bottom: var(--e-3); }
+  .saison__texte { color: var(--sur-sombre-doux); max-width: 22rem; }
+  .saison__liens { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-3); margin-top: var(--e-4); }
+
+  /* Quote */
+  .citation { background: var(--ivoire); text-align: center; }
+  .citation figure { margin-inline: auto; }
+  .citation blockquote { margin: 0; }
+  .citation blockquote p { font-family: var(--police-titres); font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.6rem); line-height: 1.25; font-weight: 360; letter-spacing: -0.015em; font-style: italic; margin: 0; }
+  .citation blockquote p::before { content: '« '; color: var(--laiton-fonce); }
+  .citation blockquote p::after { content: ' »'; color: var(--laiton-fonce); }
+  .citation figcaption { margin-top: var(--e-4); font-size: var(--t-sm); letter-spacing: 0.06em; color: var(--texte-doux); }
+  .citation figcaption strong { color: var(--texte); font-weight: 600; }
+
+  /* News */
+  .actus { display: grid; gap: var(--e-5); }
+  @media (min-width: 60rem) { .actus { grid-template-columns: 1.35fr 1fr; gap: var(--e-6); } }
+  .actus__autres { display: grid; gap: var(--e-5); align-content: start; }
+  @media (min-width: 60rem) {
+    .actus__autres :global(.carte) { display: grid; grid-template-columns: 11rem 1fr; gap: var(--e-4); }
+    .actus__autres :global(.carte__corps) { padding-top: 0; }
+    .actus__autres :global(.carte__titre) { font-size: 1.25rem; }
+    .actus__autres :global(.carte__resume) { display: none; }
+  }
+  .actus :global(.carte--une .carte__titre) { font-size: var(--t-xl); }
+
+  /* Partners */
+  .partenaires { background: var(--ivoire); }
+  .partenaires__titre { text-align: center; font-family: var(--police-ui); font-size: var(--t-xs); font-weight: 600; color: var(--texte-doux); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: var(--e-5); }
+  .partenaires__liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--e-5) var(--e-5); align-items: center; }
+  .partenaires__liste a { display: block; filter: grayscale(1); opacity: 0.6; transition: filter var(--transition), opacity var(--transition); }
   .partenaires__liste a:hover, .partenaires__liste a:focus-visible { filter: none; opacity: 1; }
-  .partenaires__lien { text-align: center; margin-top: var(--e-4); }
+  .partenaires__lien { text-align: center; margin: var(--e-6) 0 0; }
 </style>

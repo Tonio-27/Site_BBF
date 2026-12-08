@@ -36,7 +36,7 @@ Le cahier des charges laissait ces points ouverts ; voici le choix retenu pour l
 
 | Question ouverte | Choix provisoire |
 | --- | --- |
-| Polices Gilroy / Graphik (licence web ?) | Polices système en attendant ; emplacements prêts, aucune police non licenciée publiée |
+| Polices Gilroy / Graphik (licence web ?) | Fraunces et Inter, libres de droits, en place ; Gilroy / Graphik remplaçables plus tard si la licence est confirmée |
 | Logo SVG et codes couleurs exacts | Logo provisoire « BBF » ; rouge `#E30613`, noir `#0D0D0D` (à remplacer par les valeurs officielles) |
 | `brassbandfribourg.ch` ou `www.` ? | Domaine nu `brassbandfribourg.ch`, `www` redirigé |
 | Adresses de fonction | `president@`, `ensemble-a@`, `ensemble-b@`, `secretariat@`, `caisse@`, `presse@`, `info@` |

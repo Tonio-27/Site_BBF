@@ -3,16 +3,17 @@ import { Image } from 'astro:assets';
 import type { Article } from '../lib/contenu.ts';
 import { dateLongue, iso } from '../lib/dates.ts';
 import imageDefaut from '../assets/uploads/partage-defaut.jpg';
-interface Props { article: Article; titreNiveau?: 'h2' | 'h3' }
-const { article, titreNiveau: T = 'h3' } = Astro.props;
+interface Props { article: Article; titreNiveau?: 'h2' | 'h3'; une?: boolean }
+const { article, titreNiveau: T = 'h3', une = false } = Astro.props;
 const d = article.data;
 ---
-<article class="carte">
-  <Image src={d.image?.src ?? imageDefaut} alt="" width={640} widths={[400, 640, 960]} sizes="(min-width: 60rem) 22rem, 100vw" loading="lazy" />
+<article class:list={['carte', { 'carte--une': une }]}>
+  <div class="carte__image">
+    <Image src={d.image?.src ?? imageDefaut} alt="" width={une ? 1200 : 640} widths={une ? [640, 960, 1200] : [400, 640, 960]} sizes={une ? '(min-width: 60rem) 44rem, 100vw' : '(min-width: 60rem) 24rem, 100vw'} loading="lazy" />
+  </div>
   <div class="carte__corps">
-    <div><span class="etiquette">{d.categorie}</span></div>
+    <p class="carte__meta"><span class="etiquette">{d.categorie}</span> <span aria-hidden="true">·</span> <time datetime={iso(d.date)}>{dateLongue(d.date)}</time></p>
     <T class="carte__titre"><a href={`/${d.slug}/`}>{d.titre}</a></T>
-    <p class="carte__meta"><time datetime={iso(d.date)}>{dateLongue(d.date)}</time></p>
-    <p>{d.resume}</p>
+    <p class="carte__resume">{d.resume}</p>
   </div>
 </article>

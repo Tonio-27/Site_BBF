@@ -1,0 +1,13 @@
+{
+  "titre": "Championnat fribourgeois des brass bands",
+  "date_debut": "2027-05-08T14:00",
+  "lieu": "Salle CO2",
+  "localite": "Bulle",
+  "ensembles": [
+    "A"
+  ],
+  "type": "Concours",
+  "prix": "Entrée libre",
+  "description": "La Formation A défend ses couleurs devant le jury cantonal, pièce imposée et programme libre.",
+  "annule": false
+}

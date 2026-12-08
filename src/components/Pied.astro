@@ -11,28 +11,40 @@ const reseaux = [
 ].filter((x) => x.url);
 ---
 <footer class="pied sur-noir">
+  <div class="conteneur pied__appel">
+    <p class="pied__phrase">Rendez-vous au <em>prochain concert</em>.</p>
+    <a class="bouton bouton--clair" href="/agenda/">Voir l’agenda</a>
+  </div>
   <div class="conteneur pied__grille">
-    <div>
+    <div class="pied__identite">
       <a href="/" class="pied__logo"><Logo /><span class="visuellement-cache">Accueil</span></a>
       <address>{r.adresse.split('\n').map((l) => <>{l}<br /></>)}</address>
       <p><Email adresse={r.email_general} /></p>
     </div>
-    <nav aria-label="Liens utiles">
+    <nav aria-label="Le BBF">
       <h2 class="pied__titre">Le BBF</h2>
       <ul>
-        <li><a href="/agenda/">Agenda</a></li>
         <li><a href="/presentation/">Présentation</a></li>
+        <li><a href="/agenda/">Agenda</a></li>
+        <li><a href="/blog/">Actualités</a></li>
+        <li><a href="/gallery/">Photos</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Participer">
+      <h2 class="pied__titre">Participer</h2>
+      <ul>
         <li><a href="/soutenir/">Nous soutenir</a></li>
+        <li><a href="/partenaires/">Partenaires</a></li>
         <li><a href="/presse/">Presse</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
     </nav>
-    <nav aria-label="Réseaux sociaux">
+    <nav aria-label="Nous suivre">
       <h2 class="pied__titre">Nous suivre</h2>
       <ul>
         {reseaux.map((x) => <li><a href={x.url} rel="noopener">{x.nom}</a></li>)}
+        <li><a href="/agenda.ics">Calendrier des concerts</a></li>
         <li><a href="/blog/rss.xml">Flux RSS</a></li>
-        <li><a href="/agenda.ics">Agenda (calendrier)</a></li>
       </ul>
     </nav>
   </div>
@@ -46,16 +58,21 @@ const reseaux = [
 </footer>
 
 <style>
-  .pied { background: var(--noir); color: #d6d6d6; padding-top: var(--e-6); margin-top: var(--e-6); font-size: 0.95rem; }
-  .pied :global(a) { color: var(--blanc); }
-  .pied :global(a:hover) { color: var(--rouge-clair); }
-  .pied__grille { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-  .pied__logo { display: block; color: var(--blanc); margin-bottom: var(--e-3); }
+  .pied { color: var(--sur-sombre-doux); font-size: 0.95rem; border-top: 1px solid var(--encre-3); }
+  .pied :global(a) { color: var(--sur-sombre); text-decoration: none; }
+  .pied :global(a:hover) { color: var(--laiton); }
+  .pied__appel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-4); padding-block: var(--e-6); border-bottom: 1px solid var(--encre-3); }
+  .pied__phrase { font-family: var(--police-titres); font-size: var(--t-2xl); line-height: 1.05; color: var(--sur-sombre); margin: 0; letter-spacing: -0.02em; }
+  .pied__phrase em { color: var(--laiton); }
+  .pied .pied__appel :global(.bouton) { color: var(--encre); }
+  .pied__grille { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); padding-block: var(--e-6) var(--e-5); }
+  @media (min-width: 60rem) { .pied__grille { grid-template-columns: 1.6fr 1fr 1fr 1fr; } }
+  .pied__logo { display: block; color: var(--sur-sombre); margin-bottom: var(--e-4); }
   .pied__logo :global(.logo) { width: 12rem; }
-  address { font-style: normal; margin-bottom: var(--e-3); }
-  .pied__titre { font-size: var(--t-sm); text-transform: uppercase; letter-spacing: .12em; color: var(--rouge-clair); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-2); }
-  .pied__bas { border-top: 1px solid var(--gris-fonce); margin-top: var(--e-5); padding-block: var(--e-4); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-3); font-size: var(--t-sm); }
+  address { font-style: normal; margin-bottom: var(--e-3); line-height: 1.7; }
+  .pied__titre { font-family: var(--police-ui); font-size: var(--t-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--laiton); margin-bottom: var(--e-4); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+  .pied__bas { border-top: 1px solid var(--encre-3); padding-block: var(--e-4); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-3); font-size: var(--t-sm); }
   .pied__bas p { margin: 0; }
   .pied__bas ul { display: flex; gap: var(--e-4); }
 </style>

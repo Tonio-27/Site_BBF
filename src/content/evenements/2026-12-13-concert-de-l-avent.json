@@ -8,6 +8,7 @@
     "B"
   ],
   "type": "Concert",
-  "description": "Les deux formations réunies pour un concert de l'Avent dans la cathédrale.",
-  "annule": false
+  "description": "Les deux formations réunies sous les voûtes de la cathédrale pour un concert de l'Avent : grands chorals, pages lumineuses du répertoire britannique et quelques surprises de saison.\n\nUn moment de recueillement et de fête, à partager en famille.",
+  "annule": false,
+  "prix": "Entrée libre, collecte à la sortie"
 }

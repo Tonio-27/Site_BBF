@@ -1,0 +1,13 @@
+{
+  "titre": "Concert de gala de la Formation B",
+  "date_debut": "2027-02-06T19:30",
+  "lieu": "Aula du Collège Saint-Michel",
+  "localite": "Fribourg",
+  "ensembles": [
+    "B"
+  ],
+  "type": "Concert",
+  "prix": "CHF 20.– · enfants gratuit",
+  "description": "La Formation B présente le programme préparé tout l'hiver, avec ses jeunes solistes.",
+  "annule": false
+}

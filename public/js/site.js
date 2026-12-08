@@ -60,6 +60,40 @@
     });
   }
 
+  // Gentle reveal of marked blocks as they scroll into view (CSS keeps them
+  // visible when the visitor prefers reduced motion).
+  var aReveler = document.querySelectorAll('.apparait');
+  if ('IntersectionObserver' in window) {
+    var observateur = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observateur.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    aReveler.forEach(function (el) { observateur.observe(el); });
+  } else {
+    aReveler.forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  // Share an event: native share sheet on phones, otherwise copy the link.
+  document.querySelectorAll('[data-partager]').forEach(function (b) {
+    b.hidden = false;
+    var libelle = b.querySelector('[data-partager-libelle]');
+    b.addEventListener('click', function () {
+      var donnees = { title: b.dataset.titre, url: location.href };
+      if (navigator.share) {
+        navigator.share(donnees).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(donnees.url).then(function () {
+          if (libelle) {
+            var avant = libelle.textContent;
+            libelle.textContent = 'Lien copié';
+            setTimeout(function () { libelle.textContent = avant; }, 2500);
+          }
+        });
+      }
+    });
+  });
+
   // YouTube: load the privacy-enhanced player only after a click.
   document.querySelectorAll('[data-youtube]').forEach(function (bloc) {
     var lien = bloc.querySelector('a');

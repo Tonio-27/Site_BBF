@@ -15,6 +15,7 @@ const p = pastille(d.date_debut);
   <div>
     <div class="evt__badges">
       {d.annule && <span class="etiquette etiquette--rouge">Annulé</span>}
+      <span class="etiquette">{d.type}</span>
       <span class="etiquette etiquette--clair">{libelleEnsembles(d.ensembles)}</span>
     </div>
     <T class="evt__titre"><a href={`/agenda/${evt.id}/`}>{d.titre}</a></T>
@@ -22,7 +23,8 @@ const p = pastille(d.date_debut);
       {avecAnnee && <span>{dateLongue(d.date_debut)}</span>}
       {aUneHeure(d.date_debut) && <span>{heure(d.date_debut)}</span>}
       <span>{d.lieu}, {d.localite}</span>
-      <span>{d.type}</span>
+      {d.prix && <span>{d.prix}</span>}
     </p>
   </div>
+  <span class="evt__fleche" aria-hidden="true">→</span>
 </li>

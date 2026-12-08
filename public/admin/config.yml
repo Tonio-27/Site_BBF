@@ -140,6 +140,7 @@ collections:
       - { name: ensembles, label: Formation(s), widget: select, multiple: true, min: 1, options: [{ label: Formation A, value: A }, { label: Formation B, value: B }] }
       - { name: type, label: Type, widget: select, options: [Concert, Concours, Prestation, Autre], default: Concert }
       - { name: description, label: Description, widget: markdown, required: false }
+      - { name: prix, label: Entrée, widget: string, required: false, hint: "Ex. Entrée libre, collecte · CHF 25.– (AVS, étudiants CHF 15.–)" }
       - { name: billetterie_url, label: Lien de billetterie, widget: string, type: url, required: false, hint: "Adresse complète (https://…). Affiche un bouton « Réserver »." }
       - name: image
         label: Image
@@ -402,6 +403,25 @@ collections:
           - { name: bloc_rejoindre, label: Bloc « Nous rejoindre », widget: text }
           - { name: bloc_soutenir, label: Bloc « Nous soutenir », widget: text }
           - { name: bloc_suivre, label: Bloc « Nous suivre », widget: text }
+          - name: chiffres
+            label: Chiffres clés
+            label_singular: chiffre
+            widget: list
+            max: 4
+            required: false
+            summary: "{{fields.valeur}} {{fields.libelle}}"
+            hint: "Jusqu'à 4 chiffres affichés sous la grande photo. Ex. « 60 » + « musiciens »."
+            fields:
+              - { name: valeur, label: Chiffre, widget: string }
+              - { name: libelle, label: Libellé, widget: string }
+          - name: citation
+            label: Citation
+            widget: object
+            required: false
+            fields:
+              - { name: texte, label: Citation, widget: text }
+              - { name: auteur, label: Auteur, widget: string }
+              - { name: role, label: Fonction, widget: string, required: false }
       - name: presentation
         label: Le BBF (présentation)
         file: src/content/pages/presentation.md

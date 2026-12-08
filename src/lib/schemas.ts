@@ -48,6 +48,7 @@ export const schemas = {
       ensembles: z.array(z.enum(ENSEMBLES)).min(1, 'Choisir au moins un ensemble'),
       type: z.enum(TYPES_EVENEMENT),
       description: z.string().optional(),
+      prix: z.string().trim().optional(),
       billetterie_url: url.optional(),
       image: imageAvecAlt(image).optional(),
       annule: z.boolean().default(false),
@@ -127,6 +128,8 @@ export const schemas = {
       bloc_rejoindre: texteRequis,
       bloc_soutenir: texteRequis,
       bloc_suivre: texteRequis,
+      chiffres: z.array(z.object({ valeur: texteRequis, libelle: texteRequis })).max(4).default([]),
+      citation: z.object({ texte: texteRequis, auteur: texteRequis, role: z.string().optional() }).optional(),
     }),
 
   presentation: <I extends z.ZodType>(image: () => I) =>

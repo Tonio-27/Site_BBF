@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import { remarkSafeContent } from './src/lib/remark-safe-content.mjs';
+import { typographieFrancaise } from './src/lib/typographie.mjs';
 
 export default defineConfig({
   site: 'https://brassbandfribourg.ch',
@@ -17,6 +18,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => !page.includes('/admin/'),
     }),
+    typographieFrancaise(),
   ],
   markdown: {
     processor: unified({ remarkPlugins: [remarkSafeContent] }),

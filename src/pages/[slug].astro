@@ -35,7 +35,7 @@ const jsonld = {
     <header class="bandeau-page sur-noir">
       <div class="conteneur-texte">
         <p class="fil"><a href="/blog/">← Actualités</a></p>
-        <p class="meta"><a class="etiquette etiquette--rouge" href={`/blog/categorie/${slugCategorie(d.categorie)}/`}>{d.categorie}</a> <time datetime={iso(d.date)}>{dateLongue(d.date)}</time></p>
+        <p class="meta"><a class="etiquette" href={`/blog/categorie/${slugCategorie(d.categorie)}/`}>{d.categorie}</a> <time datetime={iso(d.date)}>{dateLongue(d.date)}</time></p>
         <h1>{d.titre}</h1>
         <p>{d.resume}</p>
       </div>

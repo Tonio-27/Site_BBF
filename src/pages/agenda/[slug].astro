@@ -2,15 +2,17 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import BandeauPage from '../../components/BandeauPage.astro';
+import EvtItem from '../../components/EvtItem.astro';
 import { evenements, type Evenement } from '../../lib/contenu.ts';
-import { dateComplete, heure, aUneHeure, iso, jourIso } from '../../lib/dates.ts';
-import { libelleEnsembles, estAVenir } from '../../lib/evenements.ts';
+import { dateComplete, heure, aUneHeure, iso, jourIso, pastille, annee } from '../../lib/dates.ts';
+import { libelleEnsembles, estAVenir, aVenir } from '../../lib/evenements.ts';
 import { renderMarkdown } from '../../lib/markdown.ts';
 
 export async function getStaticPaths() {
-  return (await evenements()).map((evt) => ({ params: { slug: evt.id }, props: { evt } }));
+  const tous = await evenements();
+  return tous.map((evt) => ({ params: { slug: evt.id }, props: { evt, tous } }));
 }
-const { evt } = Astro.props as { evt: Evenement };
+const { evt, tous } = Astro.props as { evt: Evenement; tous: Evenement[] };
 const d = evt.data;
 const description = d.description ? await renderMarkdown(d.description) : '';
 const memeJour = !d.date_fin || jourIso(d.date_fin) === jourIso(d.date_debut);
@@ -30,47 +32,100 @@ const jsonld = {
   ...(d.billetterie_url && { offers: { '@type': 'Offer', url: d.billetterie_url } }),
 };
 const resume = `${d.type} — ${dateComplete(d.date_debut)}, ${d.lieu}, ${d.localite}.`;
+const itineraire = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.lieu}, ${d.localite}`)}`;
+const autres = aVenir(tous).filter((e) => e.id !== evt.id).slice(0, 3);
+const ouvert = avenir && !d.annule;
+const p = pastille(d.date_debut);
 ---
 <Base titre={d.titre} description={resume} image={d.image?.src} jsonld={jsonld}>
   <BandeauPage titre={d.titre} surtitre={`${d.type} · ${libelleEnsembles(d.ensembles)}`} fil={avenir ? { href: '/agenda/', label: 'Agenda' } : { href: '/agenda/archives/', label: 'Événements passés' }}>
+    <p class="quand">
+      <time datetime={iso(d.date_debut)}>{dateComplete(d.date_debut)}</time>
+      {d.date_fin && !memeJour && <> au <time datetime={iso(d.date_fin)}>{dateComplete(d.date_fin)}</time></>}
+      {aUneHeure(d.date_debut) && <span class="quand__heure">{heure(d.date_debut)}</span>}
+    </p>
+    <p class="ou">{d.lieu}, {d.localite}</p>
     {d.annule && <p class="annule"><span class="etiquette etiquette--rouge">Annulé</span> Cet événement n’aura pas lieu.</p>}
   </BandeauPage>
   <section class="section">
     <div class="conteneur detail">
       <div class="detail__texte">
-        {d.image && <Image src={d.image.src} alt={d.image.alt} widths={[640, 960, 1280]} sizes="(min-width: 60rem) 40rem, 100vw" class="detail__image" />}
-        {description ? <div class="prose" set:html={description} /> : <p>Plus d’informations prochainement.</p>}
+        {d.image ? (
+          <Image src={d.image.src} alt={d.image.alt} widths={[640, 960, 1280]} sizes="(min-width: 64rem) 44rem, 100vw" class="detail__image" />
+        ) : (
+          <div class="affiche" aria-hidden="true">
+            <span class="affiche__type">{d.type}</span>
+            <span class="affiche__jour">{p.jour}</span>
+            <span class="affiche__mois">{p.mois} {annee(d.date_debut)}</span>
+            <span class="affiche__titre">{d.titre}</span>
+            <span class="affiche__lieu">{d.lieu} · {d.localite}</span>
+          </div>
+        )}
+        {description ? <div class="prose" set:html={description} /> : <p class="prose">Plus d’informations prochainement.</p>}
       </div>
-      <aside class="detail__infos" aria-label="Informations pratiques">
+      <aside class="infos" aria-label="Informations pratiques">
         <dl>
-          <dt>Date</dt>
-          <dd>
-            <time datetime={iso(d.date_debut)}>{dateComplete(d.date_debut)}</time>
-            {d.date_fin && !memeJour && <> au <time datetime={iso(d.date_fin)}>{dateComplete(d.date_fin)}</time></>}
-          </dd>
-          {aUneHeure(d.date_debut) && <><dt>Heure</dt><dd>{heure(d.date_debut)}{d.date_fin && memeJour && aUneHeure(d.date_fin) && ` – ${heure(d.date_fin)}`}</dd></>}
-          <dt>Lieu</dt>
-          <dd>{d.lieu}<br />{d.localite}</dd>
-          <dt>Formation</dt>
-          <dd>{libelleEnsembles(d.ensembles)}</dd>
+          <div>
+            <dt>Date</dt>
+            <dd>
+              <time datetime={iso(d.date_debut)}>{dateComplete(d.date_debut)}</time>
+              {d.date_fin && !memeJour && <> au <time datetime={iso(d.date_fin)}>{dateComplete(d.date_fin)}</time></>}
+            </dd>
+          </div>
+          {aUneHeure(d.date_debut) && <div><dt>Heure</dt><dd>{heure(d.date_debut)}{d.date_fin && memeJour && aUneHeure(d.date_fin) && ` – ${heure(d.date_fin)}`}</dd></div>}
+          <div>
+            <dt>Lieu</dt>
+            <dd>{d.lieu}<br />{d.localite}<br /><a class="infos__lien" href={itineraire} rel="noopener">Itinéraire <span class="visuellement-cache">vers {d.lieu} (Google Maps)</span><span aria-hidden="true">↗</span></a></dd>
+          </div>
+          <div><dt>Formation</dt><dd>{libelleEnsembles(d.ensembles)}</dd></div>
+          {d.prix && <div><dt>Entrée</dt><dd>{d.prix}</dd></div>}
         </dl>
-        <div class="detail__actions">
-          {d.billetterie_url && !d.annule && avenir && <a class="bouton" href={d.billetterie_url} rel="noopener">Réserver</a>}
-          {avenir && !d.annule && <a class="bouton bouton--contour" href={`/agenda/${evt.id}.ics`} download>Ajouter à mon calendrier</a>}
+        <div class="infos__actions">
+          {d.billetterie_url && ouvert && <a class="bouton" href={d.billetterie_url} rel="noopener">Réserver des places</a>}
+          {ouvert && <a class="bouton bouton--contour" href={`/agenda/${evt.id}.ics`} download>Ajouter à mon calendrier</a>}
+          <button class="bouton bouton--contour" type="button" data-partager data-titre={d.titre} hidden><span data-partager-libelle>Partager</span></button>
         </div>
       </aside>
     </div>
   </section>
+  {autres.length > 0 && (
+    <section class="section section--gris" aria-labelledby="titre-autres">
+      <div class="conteneur">
+        <div class="entete-section">
+          <h2 id="titre-autres">À l’affiche aussi</h2>
+          <a class="lien-fleche" href="/agenda/">Toute la saison</a>
+        </div>
+        <ul class="evts">{autres.map((e) => <EvtItem evt={e} />)}</ul>
+      </div>
+    </section>
+  )}
 </Base>
 <style>
-  .detail { display: grid; gap: var(--e-5); grid-template-columns: 1fr; }
-  @media (min-width: 60rem) { .detail { grid-template-columns: 1fr 20rem; } }
-  .detail :global(.detail__image) { border-radius: var(--rayon-lg); margin-bottom: var(--e-4); width: 100%; }
-  .detail__infos { background: #f5f5f5; border-radius: var(--rayon-lg); padding: var(--e-4); align-self: start; border-top: 4px solid var(--rouge); }
-  dl { margin: 0 0 var(--e-4); }
-  dt { font-size: var(--t-sm); text-transform: uppercase; letter-spacing: .1em; color: var(--gris); font-weight: 700; }
-  dd { margin: 0 0 var(--e-3); font-weight: 600; }
-  .detail__actions { display: flex; flex-direction: column; gap: var(--e-2); }
-  .detail__actions .bouton { justify-content: center; }
-  .annule { margin-top: var(--e-3) !important; color: var(--blanc) !important; }
+  .quand { margin-top: var(--e-4) !important; display: flex; flex-wrap: wrap; gap: 0.2rem 0; color: var(--sur-sombre) !important; font-size: 1.15rem !important; }
+  .quand > * + *::before { content: '·'; margin-inline: 0.75rem; color: var(--laiton); }
+  .quand time::first-letter { text-transform: uppercase; }
+  .ou { margin-top: var(--e-2) !important; color: var(--sur-sombre-doux) !important; font-size: 1.05rem !important; }
+  .affiche {
+    display: grid; justify-items: start; gap: 0.2rem; margin-bottom: var(--e-5); padding: var(--e-5);
+    background: radial-gradient(ellipse 80% 70% at 85% 10%, rgb(201 163 91 / 0.22), transparent 70%), var(--encre);
+    color: var(--sur-sombre); border: 1px solid var(--encre-3); outline: 1px solid rgb(201 163 91 / 0.4); outline-offset: -0.75rem;
+  }
+  .affiche__type { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.2em; color: var(--laiton); margin-bottom: var(--e-4); }
+  .affiche__jour { font-family: var(--police-titres); font-size: clamp(5rem, 3rem + 8vw, 9rem); font-weight: 300; line-height: 0.85; letter-spacing: -0.04em; }
+  .affiche__mois { font-size: var(--t-sm); text-transform: uppercase; letter-spacing: 0.2em; color: var(--sur-sombre-doux); margin-bottom: var(--e-5); }
+  .affiche__titre { font-family: var(--police-titres); font-style: italic; font-size: var(--t-xl); line-height: 1.1; }
+  .affiche__lieu { color: var(--sur-sombre-doux); font-size: var(--t-sm); }
+  .detail { display: grid; gap: var(--e-6); grid-template-columns: 1fr; }
+  @media (min-width: 64rem) { .detail { grid-template-columns: 1fr 22rem; } }
+  .detail :global(.detail__image) { margin-bottom: var(--e-5); width: 100%; }
+  .infos { background: var(--papier); padding: var(--e-5) var(--e-4) var(--e-4); align-self: start; border-top: 2px solid var(--laiton); box-shadow: var(--ombre); }
+  @media (min-width: 64rem) { .infos { position: sticky; top: 7rem; } }
+  dl { margin: 0 0 var(--e-4); display: grid; gap: var(--e-4); }
+  dt { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.16em; color: var(--laiton-fonce); font-weight: 600; margin-bottom: 0.3rem; }
+  dd { margin: 0; font-family: var(--police-titres); font-size: 1.2rem; line-height: 1.35; }
+  dd time::first-letter { text-transform: uppercase; }
+  .infos__lien { font-family: var(--police-ui); font-size: var(--t-sm); display: inline-flex; gap: 0.3rem; margin-top: 0.4rem; }
+  .infos__actions { display: grid; gap: var(--e-2); padding-top: var(--e-4); border-top: 1px solid var(--ligne); }
+  .infos__actions .bouton { width: 100%; }
+  .annule { margin-top: var(--e-4) !important; color: var(--sur-sombre) !important; }
 </style>

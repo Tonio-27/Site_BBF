@@ -3,29 +3,32 @@ interface Props { rejoindre: string; soutenir: string; suivre: string; reseaux: 
 const { rejoindre, soutenir, suivre, reseaux } = Astro.props;
 ---
 <div class="appels">
-  <section class="appel" aria-labelledby="appel-rejoindre">
+  <section class="appel apparait" aria-labelledby="appel-rejoindre">
+    <span class="appel__num" aria-hidden="true">01</span>
     <h2 id="appel-rejoindre">Nous rejoindre</h2>
     <p>{rejoindre}</p>
-    <a class="bouton" href="/contact/">Prendre contact</a>
+    <a class="lien-fleche" href="/contact/">Prendre contact</a>
   </section>
-  <section class="appel" aria-labelledby="appel-soutenir">
+  <section class="appel apparait" aria-labelledby="appel-soutenir">
+    <span class="appel__num" aria-hidden="true">02</span>
     <h2 id="appel-soutenir">Nous soutenir</h2>
     <p>{soutenir}</p>
-    <a class="bouton" href="/soutenir/">Nous soutenir</a>
+    <a class="lien-fleche" href="/soutenir/">Membre, don, sponsoring</a>
   </section>
-  <section class="appel" aria-labelledby="appel-suivre">
+  <section class="appel apparait" aria-labelledby="appel-suivre">
+    <span class="appel__num" aria-hidden="true">03</span>
     <h2 id="appel-suivre">Nous suivre</h2>
     <p>{suivre}</p>
     <ul class="appel__reseaux">
-      {reseaux.filter((x) => x.url).map((x) => <li><a class="bouton bouton--contour" href={x.url} rel="noopener">{x.nom}</a></li>)}
+      {reseaux.filter((x) => x.url).map((x) => <li><a class="lien-fleche" href={x.url} rel="noopener">{x.nom}</a></li>)}
     </ul>
   </section>
 </div>
 <style>
-  .appels { display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
-  .appel { border-top: 4px solid var(--rouge); padding-top: var(--e-4); display: flex; flex-direction: column; align-items: flex-start; }
+  .appels { display: grid; gap: var(--e-5) var(--e-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .appel { border-top: 1px solid var(--laiton); padding-top: var(--e-4); display: flex; flex-direction: column; align-items: flex-start; }
+  .appel__num { font-family: var(--police-titres); font-style: italic; color: var(--laiton); font-size: 1.1rem; margin-bottom: var(--e-4); }
   .appel h2 { font-size: var(--t-xl); }
-  .appel p { flex: 1; color: #d6d6d6; }
-  .appel__reseaux { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--e-2); }
-  .appel__reseaux .bouton { padding: 0.5rem 0.9rem; font-size: 0.9rem; }
+  .appel p { flex: 1; color: var(--sur-sombre-doux); }
+  .appel__reseaux { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--e-4); }
 </style>
